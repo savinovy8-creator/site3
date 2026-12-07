@@ -527,7 +527,15 @@
     </div>
     <div class="checkout-body">
       <p id="checkout-message" class="checkout-message" role="status" hidden></p>
-      <div id="checkout-panel" class="checkout-panel" hidden></div>
+      <div id="panel-basic" class="checkout-panel" hidden>
+        <script id="a321066ab69de6d12bb16eb2ceff3b3d98f8ff52" src="https://shaktischool.getcourse.ru/pl/lite/widget/script?id=1696389"></script>
+      </div>
+      <div id="panel-recording" class="checkout-panel" hidden>
+        <script id="e79d854ea6b75334be374e7242a4b5f4191ff816" src="https://shaktischool.getcourse.ru/pl/lite/widget/script?id=1696390"></script>
+      </div>
+      <div id="panel-maximum" class="checkout-panel" hidden>
+        <script id="ca22cdab3708aa2358327a3ce16e2f9d84f850ab" src="https://shaktischool.getcourse.ru/pl/lite/widget/script?id=1696391"></script>
+      </div>
       <p id="checkout-fallback" class="checkout-help" hidden><a id="checkout-offer">Открыть заказ на GetCourse</a></p>
       <p id="checkout-help" class="checkout-help" hidden><a href="https://t.me/shakti_taro">Связаться со Школой Шакти</a></p>
     </div>
@@ -543,11 +551,6 @@
         5383,
         11818
       ],
-      "widgets": [
-        {"id": 1696389, "scriptId": "a321066ab69de6d12bb16eb2ceff3b3d98f8ff52"},
-        {"id": 1696390, "scriptId": "e79d854ea6b75334be374e7242a4b5f4191ff816"},
-        {"id": 1696391, "scriptId": "ca22cdab3708aa2358327a3ce16e2f9d84f850ab"}
-      ],
       "offers": [
         "",
         "",
@@ -562,7 +565,6 @@
         7183,
         15850
       ],
-      "widgets": [null, null, null],
       "offers": [
         "",
         "",
@@ -577,7 +579,6 @@
         8920,
         19810
       ],
-      "widgets": [null, null, null],
       "offers": [
         "",
         "",
@@ -646,7 +647,6 @@
       const checkoutTitle = document.querySelector("#checkout-title");
       const checkoutPrice = document.querySelector("#checkout-price");
       const message = document.querySelector("#checkout-message");
-      const panel = document.querySelector("#checkout-panel");
       const fallback = document.querySelector("#checkout-fallback");
       const offer = document.querySelector("#checkout-offer");
       const help = document.querySelector("#checkout-help");
@@ -654,6 +654,7 @@
         const card = button.closest(".plan");
         return {
           button,
+          panel: document.getElementById("panel-" + button.dataset.package),
           title: card.querySelector("h3").textContent,
           amount: card.querySelector(".amount"),
           regularPrice: card.querySelector(".regular-price")
@@ -667,8 +668,7 @@
       });
       let priceTimer;
       let loadTimer;
-      let observer;
-      let selected;
+      let selectedIndex;
       let currentWindow;
 
       function isGetCourseLink(value) {
@@ -685,84 +685,29 @@
         saleRegistration.href = settings.registrationUrl;
       }
 
-      function widgetFor(window, index) {
-        const widget = window.widgets?.[index];
-        return Number.isInteger(widget?.id) && widget.id > 0 && /^[a-z0-9_-]+$/i.test(widget.scriptId || "")
-          ? widget : null;
-      }
+      function showFrame() {
+        if (!checkout.open) return;
+        const plan = plans[selectedIndex];
+        const frame = plan?.panel.querySelector("iframe");
+        if (!frame) return;
 
-      function resetCheckout() {
+        frame.title = "Оформление заказа · " + plan.title;
         clearTimeout(loadTimer);
-        observer?.disconnect();
-        panel.replaceChildren();
-        panel.hidden = true;
         message.hidden = true;
-        fallback.hidden = true;
-        offer.removeAttribute("href");
         help.hidden = true;
       }
 
-      function showMessage(text) {
-        message.textContent = text;
-        message.hidden = false;
-      }
-
-      function showWidget(widget, title) {
-        panel.hidden = false;
-        showMessage("Загружаем форму GetCourse…");
-        const script = document.createElement("script");
-        script.id = widget.scriptId;
-        script.src = "https://shaktischool.getcourse.ru/pl/lite/widget/script?id=" + widget.id;
-
-        function widgetUnavailable() {
-          if (!script.isConnected) return;
-          clearTimeout(loadTimer);
-          observer.disconnect();
-          panel.replaceChildren();
-          panel.hidden = true;
-          showMessage("Форма GetCourse не загрузилась. Закройте окно и попробуйте ещё раз.");
-          help.hidden = !fallback.hidden;
-        }
-
-        observer = new MutationObserver(() => {
-          const frame = panel.querySelector("iframe");
-          if (!frame) return;
-          frame.title = "Оформление заказа · " + title;
-          frame.addEventListener("load", () => {
-            if (!frame.isConnected) return;
-            clearTimeout(loadTimer);
-            message.hidden = true;
-          }, {once: true});
-          observer.disconnect();
-        });
-        observer.observe(panel, {childList: true, subtree: true});
-        script.addEventListener("error", widgetUnavailable, {once: true});
-        loadTimer = setTimeout(widgetUnavailable, 12000);
-        panel.append(script);
-      }
-
-      function renderCheckout(index) {
-        resetCheckout();
+      function renderCheckoutSummary(index) {
         const plan = plans[index];
-        const widget = widgetFor(currentWindow, index) || widgetFor(windows[0], index);
         const directOffer = currentWindow.offers?.[index];
-        const offerAvailable = isGetCourseLink(directOffer);
         checkoutTitle.textContent = plan.title;
         checkoutPrice.textContent = amountFormat.format(currentWindow.prices[index]);
-
-        if (offerAvailable) {
-          offer.href = directOffer;
-          fallback.hidden = false;
-        }
-        if (widget) {
-          showWidget(widget, plan.title);
-        } else if (offerAvailable) {
-          showMessage("Продолжите оформление на странице школы в GetCourse.");
-        } else {
-          showMessage("Форма этого тарифа пока недоступна.");
-          help.hidden = false;
-        }
+        fallback.hidden = !isGetCourseLink(directOffer);
+        if (fallback.hidden) offer.removeAttribute("href");
+        else offer.href = directOffer;
       }
+
+      new MutationObserver(showFrame).observe(checkout, {childList: true, subtree: true});
 
       function renderPrices() {
         clearTimeout(priceTimer);
@@ -782,7 +727,7 @@
         });
 
         if (checkout.open && previousWindow !== currentWindow) {
-          renderCheckout(selected);
+          renderCheckoutSummary(selectedIndex);
         }
         const next = Math.min(...[...windows.map(window => Date.parse(window.startsAt))]
           .filter(time => time > now));
@@ -795,16 +740,27 @@
         plan.button.disabled = false;
         plan.button.addEventListener("click", () => {
           renderPrices();
-          selected = index;
+          selectedIndex = index;
+          renderCheckoutSummary(index);
+          plans.forEach(item => { item.panel.hidden = item !== plan; });
+          message.textContent = "Загружаем форму GetCourse…";
+          message.hidden = false;
+          help.hidden = true;
           checkout.showModal();
           document.body.classList.add("checkout-open");
-          renderCheckout(index);
+
+          loadTimer = setTimeout(() => {
+            message.textContent = "Форма GetCourse не загрузилась. Попробуйте обновить страницу.";
+            help.hidden = !fallback.hidden;
+          }, 12000);
+          showFrame();
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 120);
         });
       });
       checkout.addEventListener("close", () => {
-        resetCheckout();
+        clearTimeout(loadTimer);
         document.body.classList.remove("checkout-open");
-        plans[selected]?.button.focus({preventScroll: true});
+        plans[selectedIndex]?.button.focus({preventScroll: true});
       });
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) renderPrices();
