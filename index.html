@@ -21,7 +21,7 @@
       color-scheme:light;scroll-behavior:smooth;
     }
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--cream);color:var(--ink);font:400 clamp(1.0625rem,1.35vw,1.1875rem)/1.6 var(--sans);-webkit-font-smoothing:antialiased}
     img{display:block;max-width:100%;height:auto}
     a{color:inherit}
     button{font:inherit}
@@ -29,8 +29,8 @@
     :focus-visible{outline:3px solid #b25e27;outline-offset:4px}
     h1,h2,h3,p,figure{margin:0}
     h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
-    h2{font-size:clamp(2.3rem,4.8vw,4.35rem);letter-spacing:-.045em;text-wrap:balance}
-    h3{font-size:clamp(1.36rem,2.2vw,1.9rem);letter-spacing:-.025em;text-wrap:balance}
+    h2{font-size:clamp(2.45rem,4.85vw,4.5rem);letter-spacing:-.045em;text-wrap:balance}
+    h3{font-size:clamp(1.5rem,2.3vw,2rem);letter-spacing:-.025em;text-wrap:balance}
     .wrap{width:min(var(--width),calc(100% - 88px));margin-inline:auto}
     .skip{position:absolute;inset:8px auto auto 8px;z-index:4;padding:10px;background:var(--cream);color:var(--ink);transform:translateY(-150%)}
     .skip:focus{transform:none}
@@ -39,7 +39,7 @@
     .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
     .brand-mark{font-size:1.25rem;color:var(--gold)}
     .brand-type{font:400 1.2rem/1 var(--serif);letter-spacing:.055em;text-transform:uppercase}
-    .nav{display:flex;align-items:center;gap:clamp(16px,3vw,38px);font-size:.96rem}
+    .nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);font-size:1rem}
     .nav a{text-decoration:none}
     .nav a:hover{text-decoration:underline;text-underline-offset:5px}
     .nav .nav-cta{border:1px solid transparent;padding:8px 17px;border-radius:4px;color:#fffaf0;background:var(--berry)}
@@ -50,11 +50,11 @@
     .overline{font-size:.855rem;line-height:1.45;letter-spacing:.125em;text-transform:uppercase;font-weight:700;color:var(--gold)}
     .hero h1{font-size:clamp(4.65rem,8vw,8.35rem);letter-spacing:-.069em;line-height:.94;margin:21px 0 26px}
     .hero h1 em{display:block;font-weight:400;color:#eed6a6}
-    .hero-intro{max-width:30rem;font-size:clamp(1.07rem,1.55vw,1.28rem);line-height:1.53;color:#f6ebdf}
-    .event-meta{display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap;margin:25px 0 22px;line-height:1.35;font-size:.98rem;color:#f3dec2}
+    .hero-intro{max-width:30rem;font-size:clamp(1.125rem,1.65vw,1.38rem);line-height:1.53;color:#f6ebdf}
+    .event-meta{display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap;margin:25px 0 22px;line-height:1.35;font-size:1.0625rem;color:#f3dec2}
     .event-meta time{font-weight:700;color:var(--white)}
     .event-meta span+span::before,.event-meta time+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin-right:14px;vertical-align:.21em}
-    .button{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:12px 23px;border:1px solid transparent;border-radius:4px;text-decoration:none;line-height:1.2;font-weight:700;font-size:1rem;text-align:center;cursor:pointer;transition:background .17s ease,color .17s ease}
+    .button{display:inline-flex;min-height:54px;align-items:center;justify-content:center;padding:12px 23px;border:1px solid transparent;border-radius:4px;text-decoration:none;line-height:1.25;font-weight:700;font-size:1.0625rem;text-align:center;cursor:pointer;transition:background .17s ease,color .17s ease}
     .button-gold{background:#efd7a8;color:#241f16}
     .button-gold:hover{background:#ffe6bc}
     .button-red{background:var(--berry);color:#fffaf0}
@@ -76,35 +76,38 @@
     .agenda{list-style:none;margin:22px 0 0;padding:0}
     .agenda li{border-top:1px solid #d7c1ac;padding:14px 0}
     .agenda li:last-child{border-bottom:1px solid #d7c1ac}
-    .agenda p{font-size:1rem;line-height:1.5;color:var(--muted);margin-top:5px}
+    .agenda p{line-height:1.5;color:var(--muted);margin-top:5px}
     .host{background:var(--berry);color:var(--white);padding:clamp(46px,6vw,80px) 0}
     .host-grid{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:clamp(25px,7vw,96px)}
     .host-name{font-size:clamp(1.9rem,3.6vw,3.15rem);letter-spacing:-.035em}
     .host-copy p{color:#fff5e9;margin-top:0;line-height:1.55}
-    .packages .intro{display:grid;grid-template-columns:1fr .82fr;align-items:end;gap:18px 45px;margin-bottom:29px}
+    .packages .intro{display:grid;grid-template-columns:1fr .82fr;align-items:end;gap:14px 45px;margin-bottom:27px}
     .packages .intro p{margin:0}
-    .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-    .plan{border:1px solid var(--line);border-radius:5px;display:flex;flex-direction:column;min-width:0;padding:clamp(17px,2.4vw,30px);background:#fffaf1}
-    .plan-highlight{background:#f1e2d5;border-color:#aa6370}
-    .regular-price{margin:12px 0 0;color:var(--muted);font-size:.9rem;line-height:1.4}
-    .regular-price del{margin-left:.22em;white-space:nowrap;text-decoration-thickness:1.5px}
-    .price-saving{margin:0 0 12px;color:#762b37;font-size:.9rem;font-weight:700}
-    .intro .price-window{margin-top:12px;padding:7px 12px;display:inline-block;border:1px solid #ae746b73;border-radius:4px;color:#762b37;font-size:.93rem;font-weight:700}
-    .amount{font-family:var(--serif);font-size:clamp(2.04rem,3.1vw,3.04rem);line-height:1.1;letter-spacing:-.05em;margin:3px 0 6px;white-space:nowrap}
-    .plan ul{margin:10px 0 22px;padding-left:1rem;font-size:1rem;line-height:1.47;color:var(--muted)}
+    .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .plan{border:1px solid var(--line);border-radius:7px;display:flex;flex-direction:column;min-width:0;padding:clamp(18px,2.35vw,29px);background:#fffaf1}
+    .plan-highlight{background:#f3e6dc;border-color:#aa6370}
+    .plan h3{min-height:2.18em;align-content:start;text-wrap:wrap}
+    .regular-price{margin-top:4px;color:var(--muted);font-size:.9375rem;line-height:1.35}
+    .regular-price del{margin-left:.22em;white-space:nowrap;text-decoration-thickness:1.25px}
+    .sale-info{margin-bottom:18px;padding:12px 0;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;font-size:1rem}
+    .price-window{color:#762b37;font-weight:700}
+    .sale-status{color:var(--muted)}
+    .sale-status a{margin-left:.35em;text-underline-offset:3px}
+    .amount{font-family:var(--sans);font-weight:700;font-size:clamp(2.2rem,3.48vw,3.25rem);line-height:1.06;letter-spacing:-.052em;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .plan ul{margin:16px 0 24px;padding:14px 0 0 1.1em;border-top:1px solid var(--line);font-size:1.0625rem;line-height:1.47;color:var(--muted)}
     .plan li+li{margin-top:7px}
     .plan .button{align-self:stretch;margin-top:auto}
-    .package-note{color:var(--muted);font-size:.93rem;margin-top:18px}
+    .package-note{color:var(--muted);font-size:1rem;margin-top:18px}
     .faq{background:#f3e8da}
     .faq-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(24px,6vw,78px);align-items:start}
     .materials p{margin-top:12px}
     .questions{border-top:1px solid #d0bba8}
     details{border-bottom:1px solid #d0bba8;padding:0 0 1px}
-    summary{list-style:none;cursor:pointer;padding:16px 42px 16px 0;position:relative;font:400 1.18rem/1.32 var(--serif)}
+    summary{list-style:none;cursor:pointer;padding:16px 42px 16px 0;position:relative;font:400 1.33rem/1.32 var(--serif)}
     summary::-webkit-details-marker{display:none}
     summary::after{content:"+";position:absolute;right:2px;top:13px;color:var(--berry);font:400 1.5rem var(--sans)}
     details[open] summary::after{content:"−"}
-    details p{padding:0 30px 15px 0;color:var(--muted);font-size:1rem;line-height:1.5}
+    details p{padding:0 30px 15px 0;color:var(--muted);line-height:1.5}
     .bottom{background:var(--fir);color:var(--white);padding:clamp(49px,7vw,90px) 0 0}
     .bottom-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 45px;align-items:center;padding-bottom:clamp(39px,5vw,69px)}
     .bottom h2{font-size:clamp(2.1rem,4.25vw,3.75rem);color:#f4dfba}
@@ -112,15 +115,17 @@
     .footer-row{border-top:1px solid #ffffff28;display:flex;align-items:center;justify-content:space-between;gap:15px 28px;padding:18px 0 23px;color:var(--light);font-size:.9rem;flex-wrap:wrap}
     .footer-row nav{display:flex;align-items:center;gap:9px 19px;flex-wrap:wrap}
     .footer-row a{text-underline-offset:3px}
-    .checkout{width:min(94vw,560px);max-height:90vh;max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);overflow:auto}
+    .checkout{width:min(94vw,570px);max-height:90vh;max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);overflow:auto;overscroll-behavior:contain}
     .checkout::backdrop{background:#12221ed0}
     body.checkout-open{overflow:hidden}
-    .checkout-header{padding:22px 66px 14px 22px;position:relative;border-bottom:1px solid var(--line)}
+    .checkout-header{padding:20px 66px 14px 22px;position:sticky;top:0;z-index:1;background:var(--cream);border-bottom:1px solid var(--line)}
     .checkout-header h2{font-size:clamp(1.55rem,4.1vw,2.35rem);text-wrap:wrap}
-    .checkout-header p{margin-top:.4rem;color:var(--muted);font-size:.9rem}
+    .checkout-header p{margin-top:.4rem;font-size:1.38rem;font-weight:700;letter-spacing:-.025em}
     .dialog-close{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;color:var(--ink);font-size:1.65rem;line-height:1}
     .checkout-body{padding:18px 22px 23px;color:var(--muted)}
-    .checkout-body p{margin-bottom:15px}
+    .checkout-message{margin-bottom:14px}
+    .checkout-body a:not(.button){text-underline-offset:3px}
+    .checkout-help{margin-top:12px;font-size:1rem}
     @media(max-width:900px){
       .wrap,.top-row,.hero-grid{width:calc(100% - 52px)}
       .hero-grid{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:25px}
@@ -138,15 +143,16 @@
       .hero-grid{gap:28px;padding:27px 0 25px}
       .hero-copy{padding:0}
       .hero h1{font-size:clamp(4.35rem,13vw,6.4rem);margin:13px 0 16px}
-      .hero-intro{font-size:1.05rem}
-      .event-meta{margin:17px 0 16px;font-size:.94rem;gap:6px 9px}
+      .hero-intro{font-size:1.125rem}
+      .event-meta{margin:17px 0 16px;font-size:1rem;gap:6px 9px}
       .event-meta span+span::before,.event-meta time+span::before{margin-right:9px}
       .hero-image .hero-board{aspect-ratio:1.36;object-position:55% 53%}
       .example{padding:20px 21px}
       .program-grid{gap:27px}.program-photo img{aspect-ratio:1.38}
       .host-grid{gap:20px}
-      .prices{grid-template-columns:1fr;gap:12px}
+      .prices{grid-template-columns:1fr;gap:14px}
       .plan{padding:20px}
+      .plan h3{min-height:0;margin-bottom:10px}
       .packages .intro{margin-bottom:22px}
       .bottom-main .button{justify-self:start}
     }
@@ -158,12 +164,11 @@
     .hero-intro{max-width:33rem}
     .hero-promise{max-width:32rem;color:#fff4df;font-weight:700;margin:0 0 6px;font-size:clamp(1.12rem,1.6vw,1.35rem);line-height:1.35}
     .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(12px,2vw,25px)}
-    .hero-details{display:inline-flex;align-items:center;min-height:44px;color:#f4dfba;text-underline-offset:5px;font-size:.97rem}
+    .hero-details{display:inline-flex;align-items:center;min-height:44px;color:#f4dfba;text-underline-offset:5px;font-size:1rem}
     .hero-details:hover{color:#fff5e1}
     @media(max-width:390px){
       .hero-actions{column-gap:12px}
-      .hero-actions .button{padding-inline:14px;font-size:.96rem}
-      .hero-details{font-size:.91rem}
+      .hero-actions .button{padding-inline:14px}
       .hero-promise{font-size:1.08rem}
     }
     .hero-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
@@ -193,9 +198,11 @@
     .method .example dl{margin:0}
     .method .example dd{font-size:clamp(1.11rem,2vw,1.56rem);line-height:1.22}
     .method .example div+div{margin-top:10px;padding-top:9px}
-    .prep{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,.85fr);gap:14px clamp(18px,4vw,54px);margin-top:clamp(28px,5vw,66px);padding:21px 0 0;border-top:1px solid #c7a991;scroll-margin-top:18px}
+    .prep{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:14px clamp(18px,5vw,64px);padding:22px 0 0;border-top:1px solid #c7a991;scroll-margin-top:18px}
     .prep h3{color:#77313c;text-wrap:wrap}
-    .prep p{color:var(--muted);margin-top:4px;font-size:1rem;line-height:1.46}
+    .prep p{color:var(--muted);margin-top:8px;line-height:1.46}
+    .prep ul{margin:0;padding-left:1.15em;line-height:1.5;color:var(--muted)}
+    .prep li+li{margin-top:8px}
     .text-cta{display:inline-block;color:#7c303d;margin-top:18px;font-weight:700;text-underline-offset:4px}
     .host{color:var(--ink);background:#ead7d0}
     .host-grid{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(24px,6vw,80px);align-items:center}
@@ -213,8 +220,6 @@
     .host-facts dd{margin:4px 0 0;font-size:.92rem;color:#473932;line-height:1.33}
     .host-credentials{margin:14px 0 0;font-size:.94rem;line-height:1.46;color:#473932}
     .checkout-panel iframe{width:100%;max-width:100%;display:block;border:0}
-    .checkout-help{font-size:.95rem;line-height:1.45}
-    .checkout-help a{text-underline-offset:3px}
     @media(max-width:900px){
       .hero-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
       .hero h1{font-size:clamp(3.8rem,8.7vw,6.1rem)}
@@ -287,6 +292,15 @@
       .ornament-swing{right:5%;top:-5px;padding-top:28px;width:clamp(87px,24vw,128px)}
       .ornament-swing::before{height:32px}
     }
+    @media(min-width:691px) and (max-width:820px){
+      .prices{grid-template-columns:1fr}
+      .plan h3{min-height:0;margin-bottom:10px}
+    }
+    @media(max-width:360px){
+      .brand-type{font-size:.875rem}
+      .hero h1{font-size:3.15rem}
+      .event-meta time+span::before{display:none}
+    }
   </style>
 </head>
 <body id="top">
@@ -349,7 +363,18 @@
             <li><h3>«Денежка-манок»</h3><p>Подготовим купюру для новогоднего денежного ритуала и сформулируем, что именно хочется изменить в деньгах.</p></li>
             <li><h3>«Энергетический круг»</h3><p>На общей практике соберём внимание группы вокруг желаний участниц. Каждая сможет выбрать одно желание и оставить его при себе.</p></li>
           </ul>
-          <a class="text-cta" href="#packages">Выбрать участие</a>
+          <a class="text-cta" href="#prep">Что приготовить к встрече</a>
+        </div>
+        <div class="prep" id="prep">
+          <div>
+            <h3>Что приготовить к встрече</h3>
+            <p>Вспомните одно желание, к которому вы всё время возвращаетесь. С него начнём.</p>
+          </div>
+          <ul>
+            <li>Ватман А3 или А2, линейку, простой и цветные карандаши, ножницы и бумажный клей.</li>
+            <li>Свою фотографию, на которой вы себе нравитесь, и картинки для карты. Одну картинку выберите для маленького желания, которое легко исполнить.</li>
+            <li>Телефон или компьютер с Zoom. Полный список для новогодних практик придёт в письме после оплаты.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -425,35 +450,34 @@
         <div class="intro">
           <h2 id="packages-title">Как вы хотите участвовать?</h2>
           <p>Собираем карту и делаем все практики вместе. Если хотите вернуться к встрече в своём темпе, есть варианты с записью.</p>
-          <p id="price-window" class="price-window" aria-live="polite">Первое окно действует после эфира 13 декабря до 15 декабря, 23:59 МСК.</p>
+        </div>
+        <div class="sale-info" role="status">
+          <p id="price-window" class="price-window">Цены первого окна · по 15 декабря включительно</p>
+          <p class="sale-status"><span>Запись на мастер-класс открыта.</span><a id="sale-registration" hidden>Записаться на эфир</a></p>
         </div>
         <div class="prices">
           <article class="plan" aria-labelledby="basic-title">
             <h3 id="basic-title">Основной</h3>
-            <p class="regular-price">Цена без скидки <del>8 000 ₽</del></p>
             <p class="amount">3 583 ₽</p>
-            <p class="price-saving">Экономия 4 417 ₽</p>
-            <ul><li>Только прямой эфир</li></ul>
-            <a class="button button-red" hidden data-package="basic">Выбрать «Основной»</a>
+            <p class="regular-price">Без скидки <del>8 000 ₽</del></p>
+            <ul><li>Мастер-класс в прямом эфире</li></ul>
+            <button class="button button-outline" type="button" aria-haspopup="dialog" data-package="basic" disabled>Оформить заказ</button>
           </article>
           <article class="plan plan-highlight" aria-labelledby="recording-title">
             <h3 id="recording-title">Основной + запись</h3>
-            <p class="regular-price">Цена без скидки <del>10 000 ₽</del></p>
             <p class="amount">5 383 ₽</p>
-            <p class="price-saving">Экономия 4 617 ₽</p>
+            <p class="regular-price">Без скидки <del>10 000 ₽</del></p>
             <ul><li>Эфир и запись на 1 год</li></ul>
-            <a class="button button-red" hidden data-package="recording">Выбрать с записью</a>
+            <button class="button button-red" type="button" aria-haspopup="dialog" data-package="recording" disabled>Оформить заказ</button>
           </article>
           <article class="plan" aria-labelledby="max-title">
             <h3 id="max-title">Максимум</h3>
-            <p class="regular-price">Цена без скидки <del>20 000 ₽</del></p>
             <p class="amount">11 818 ₽</p>
-            <p class="price-saving">Экономия 8 182 ₽</p>
+            <p class="regular-price">Без скидки <del>20 000 ₽</del></p>
             <ul><li>Эфир и запись на 2 года</li><li>30 минут со мной. На выбор психологический разбор или расклад Таро</li><li>Вторая консультация по методу «Формула хакинг реальности»</li></ul>
-            <a class="button button-red" hidden data-package="maximum">Выбрать «Максимум»</a>
+            <button class="button button-outline" type="button" aria-haspopup="dialog" data-package="maximum" disabled>Оформить заказ</button>
           </article>
         </div>
-        <p id="sale-status" class="package-note" role="status">Запись на мастер-класс откроется после бесплатного эфира 13 декабря.</p>
         <p class="package-note">После оплаты пришлём на почту подтверждение, список материалов и информацию о входе.</p>
         <noscript><p class="package-note">Вопрос можно задать в <a href="https://t.me/shakti_taro">канале Школы Шакти</a>.</p></noscript>
       </div>
@@ -466,7 +490,7 @@
           
         </div>
         <div class="questions">
-          <details><summary>Можно прийти, если я ни разу не делала карту?</summary><p>Да. Я покажу всё на примере и буду объяснять по ходу. Рисовать уметь не нужно. После оплаты пришлю памятку, что приготовить к встрече.</p></details>
+          <details><summary>Можно прийти, если я ни разу не делала карту?</summary><p>Да. Я покажу всё на примере и буду объяснять по ходу. Рисовать уметь не нужно. <a href="#prep">Посмотрите, что приготовить к встрече.</a></p></details>
           <details><summary>Как карта поможет моему желанию сбыться?</summary><p>На встрече разберём, на каком шаге желание у вас обычно застревает. Потом вы запишете, что можете сделать в ближайшую неделю. Карта останется у вас под рукой, чтобы можно было вернуться и к желанию, и к решению, которое вы для себя приняли.</p></details>
           <details><summary>Нужно ли верить в ритуалы?</summary><p>Можно прийти просто с любопытством. В работе с картой будут вопросы к себе, а в программе ещё и три символические новогодние практики.</p></details>
           <details><summary>Обязательно рассказывать о своих желаниях?</summary><p>Делитесь, если хочется. Готовую карту можно оставить у себя.</p></details>
@@ -495,17 +519,34 @@
       </div>
     </div>
   </footer>
+  <dialog class="checkout" id="checkout" aria-labelledby="checkout-title" aria-describedby="checkout-price">
+    <div class="checkout-header">
+      <h2 id="checkout-title"></h2>
+      <p id="checkout-price"></p>
+      <form method="dialog"><button class="dialog-close" aria-label="Закрыть окно" autofocus>×</button></form>
+    </div>
+    <div class="checkout-body">
+      <p id="checkout-message" class="checkout-message" role="status" hidden></p>
+      <div id="checkout-panel" class="checkout-panel" hidden></div>
+      <p id="checkout-fallback" class="checkout-help" hidden><a id="checkout-offer">Открыть заказ на GetCourse</a></p>
+      <p id="checkout-help" class="checkout-help" hidden><a href="https://t.me/shakti_taro">Связаться со Школой Шакти</a></p>
+    </div>
+  </dialog>
   <script type="application/json" id="launch-settings">
 {
-  "window": "preview",
   "registrationUrl": "",
   "windows": {
     "early": {
-      "label": "Первое окно действует после эфира 13 декабря до 15 декабря, 23:59 МСК.",
+      "label": "Цены первого окна · по 15 декабря включительно",
       "prices": [
         3583,
         5383,
         11818
+      ],
+      "widgets": [
+        {"id": 1696389, "scriptId": "a321066ab69de6d12bb16eb2ceff3b3d98f8ff52"},
+        {"id": 1696390, "scriptId": "e79d854ea6b75334be374e7242a4b5f4191ff816"},
+        {"id": 1696391, "scriptId": "ca22cdab3708aa2358327a3ce16e2f9d84f850ab"}
       ],
       "offers": [
         "",
@@ -515,12 +556,13 @@
       "startsAt": "2026-12-13T11:25:00+03:00"
     },
     "middle": {
-      "label": "Цены этого окна действуют с 16 по 20 декабря включительно, по Москве.",
+      "label": "Цены второго окна · по 20 декабря включительно",
       "prices": [
         5284,
         7183,
         15850
       ],
+      "widgets": [null, null, null],
       "offers": [
         "",
         "",
@@ -529,12 +571,13 @@
       "startsAt": "2026-12-16T00:00:00+03:00"
     },
     "final": {
-      "label": "Цены последнего окна действуют с 21 декабря.",
+      "label": "Цены последнего окна · с 21 декабря",
       "prices": [
         6850,
         8920,
         19810
       ],
+      "widgets": [null, null, null],
       "offers": [
         "",
         "",
@@ -547,8 +590,7 @@
     8000,
     10000,
     20000
-  ],
-  "salesCloseAt": ""
+  ]
 }
   </script>
   <script>
@@ -598,18 +640,36 @@
 
     (() => {
       const settings = JSON.parse(document.querySelector("#launch-settings").textContent);
-      const status = document.querySelector("#sale-status");
       const priceLabel = document.querySelector("#price-window");
-      const links = [...document.querySelectorAll("[data-package]")];
+      const saleRegistration = document.querySelector("#sale-registration");
+      const checkout = document.querySelector("#checkout");
+      const checkoutTitle = document.querySelector("#checkout-title");
+      const checkoutPrice = document.querySelector("#checkout-price");
+      const message = document.querySelector("#checkout-message");
+      const panel = document.querySelector("#checkout-panel");
+      const fallback = document.querySelector("#checkout-fallback");
+      const offer = document.querySelector("#checkout-offer");
+      const help = document.querySelector("#checkout-help");
+      const plans = [...document.querySelectorAll("[data-package]")].map(button => {
+        const card = button.closest(".plan");
+        return {
+          button,
+          title: card.querySelector("h3").textContent,
+          amount: card.querySelector(".amount"),
+          regularPrice: card.querySelector(".regular-price")
+        };
+      });
       const windows = Object.values(settings.windows);
-      const opening = Date.parse(windows[0].startsAt);
-      const closing = Date.parse(settings.salesCloseAt);
       const amountFormat = new Intl.NumberFormat("ru-RU", {
         style: "currency",
         currency: "RUB",
         maximumFractionDigits: 0
       });
-      let timer;
+      let priceTimer;
+      let loadTimer;
+      let observer;
+      let selected;
+      let currentWindow;
 
       function isGetCourseLink(value) {
         try {
@@ -620,55 +680,132 @@
         }
       }
 
-      function renderPrices() {
-        clearTimeout(timer);
-        const now = Date.now();
-        const current = windows.findLast(window => Date.parse(window.startsAt) <= now) || windows[0];
-        const closed = Number.isFinite(closing) && now >= closing;
-        const salesEnabled = settings.window === "auto" || settings.windows[settings.window] === current;
-        const canPay = salesEnabled && now >= opening && !closed &&
-          current.offers.length === links.length && current.offers.every(isGetCourseLink);
+      const registrationAvailable = isGetCourseLink(settings.registrationUrl);
+      if (registrationAvailable) {
+        saleRegistration.href = settings.registrationUrl;
+      }
 
-        priceLabel.textContent = current.label;
-        links.forEach((link, index) => {
-          const card = link.closest(".plan");
-          const regular = settings.regularPrices[index];
-          const price = current.prices[index];
-          const savings = regular - price;
-          card.querySelector(".amount").textContent = amountFormat.format(price);
-          card.querySelector(".regular-price del").textContent = amountFormat.format(regular);
-          card.querySelector(".regular-price").hidden = savings <= 0;
-          const savingsLabel = card.querySelector(".price-saving");
-          savingsLabel.textContent = "Экономия " + amountFormat.format(savings);
-          savingsLabel.hidden = savings <= 0;
-          link.hidden = !canPay;
-          if (canPay) link.href = current.offers[index];
-          else link.removeAttribute("href");
-        });
+      function widgetFor(window, index) {
+        const widget = window.widgets?.[index];
+        return Number.isInteger(widget?.id) && widget.id > 0 && /^[a-z0-9_-]+$/i.test(widget.scriptId || "")
+          ? widget : null;
+      }
 
-        if (closed) {
-          status.textContent = "Запись на мастер-класс закрыта.";
-        } else if (canPay) {
-          status.textContent = "Запись на мастер-класс открыта.";
-        } else {
-          status.textContent = now < opening
-            ? "Запись на мастер-класс откроется после бесплатного эфира 13 декабря."
-            : "Ссылки на оплату появятся, когда откроется запись.";
-          if (now < opening && isGetCourseLink(settings.registrationUrl)) {
-            const link = document.createElement("a");
-            link.href = settings.registrationUrl;
-            link.textContent = "Записаться на бесплатный эфир";
-            status.append(" ", link);
-          }
+      function resetCheckout() {
+        clearTimeout(loadTimer);
+        observer?.disconnect();
+        panel.replaceChildren();
+        panel.hidden = true;
+        message.hidden = true;
+        fallback.hidden = true;
+        offer.removeAttribute("href");
+        help.hidden = true;
+      }
+
+      function showMessage(text) {
+        message.textContent = text;
+        message.hidden = false;
+      }
+
+      function showWidget(widget, title) {
+        panel.hidden = false;
+        showMessage("Загружаем форму GetCourse…");
+        const script = document.createElement("script");
+        script.id = widget.scriptId;
+        script.src = "https://shaktischool.getcourse.ru/pl/lite/widget/script?id=" + widget.id;
+
+        function widgetUnavailable() {
+          if (!script.isConnected) return;
+          clearTimeout(loadTimer);
+          observer.disconnect();
+          panel.replaceChildren();
+          panel.hidden = true;
+          showMessage("Форма GetCourse не загрузилась. Закройте окно и попробуйте ещё раз.");
+          help.hidden = !fallback.hidden;
         }
 
-        // A page that stays open should cross the same Moscow-time boundary.
-        const next = Math.min(...[...windows.map(window => Date.parse(window.startsAt)), closing]
+        observer = new MutationObserver(() => {
+          const frame = panel.querySelector("iframe");
+          if (!frame) return;
+          frame.title = "Оформление заказа · " + title;
+          frame.addEventListener("load", () => {
+            if (!frame.isConnected) return;
+            clearTimeout(loadTimer);
+            message.hidden = true;
+          }, {once: true});
+          observer.disconnect();
+        });
+        observer.observe(panel, {childList: true, subtree: true});
+        script.addEventListener("error", widgetUnavailable, {once: true});
+        loadTimer = setTimeout(widgetUnavailable, 12000);
+        panel.append(script);
+      }
+
+      function renderCheckout(index) {
+        resetCheckout();
+        const plan = plans[index];
+        const widget = widgetFor(currentWindow, index) || widgetFor(windows[0], index);
+        const directOffer = currentWindow.offers?.[index];
+        const offerAvailable = isGetCourseLink(directOffer);
+        checkoutTitle.textContent = plan.title;
+        checkoutPrice.textContent = amountFormat.format(currentWindow.prices[index]);
+
+        if (offerAvailable) {
+          offer.href = directOffer;
+          fallback.hidden = false;
+        }
+        if (widget) {
+          showWidget(widget, plan.title);
+        } else if (offerAvailable) {
+          showMessage("Продолжите оформление на странице школы в GetCourse.");
+        } else {
+          showMessage("Форма этого тарифа пока недоступна.");
+          help.hidden = false;
+        }
+      }
+
+      function renderPrices() {
+        clearTimeout(priceTimer);
+        const now = Date.now();
+        const current = windows.filter(window => Date.parse(window.startsAt) <= now).pop() || windows[0];
+        const previousWindow = currentWindow;
+        currentWindow = current;
+
+        priceLabel.textContent = current.label;
+        saleRegistration.hidden = !(registrationAvailable && now < Date.parse(windows[0].startsAt));
+        plans.forEach((plan, index) => {
+          const regular = settings.regularPrices[index];
+          const price = current.prices[index];
+          plan.amount.textContent = amountFormat.format(price);
+          plan.regularPrice.querySelector("del").textContent = amountFormat.format(regular);
+          plan.regularPrice.hidden = regular <= price;
+        });
+
+        if (checkout.open && previousWindow !== currentWindow) {
+          renderCheckout(selected);
+        }
+        const next = Math.min(...[...windows.map(window => Date.parse(window.startsAt))]
           .filter(time => time > now));
-        if (Number.isFinite(next)) timer = setTimeout(renderPrices, Math.min(next - now, 2147483647));
+        if (Number.isFinite(next)) priceTimer = setTimeout(renderPrices, Math.min(next - now, 2147483647));
       }
 
       renderPrices();
+      plans.forEach((plan, index) => {
+        plan.button.setAttribute("aria-label", "Оформить заказ · " + plan.title);
+        plan.button.disabled = false;
+        plan.button.addEventListener("click", () => {
+          renderPrices();
+          selected = index;
+          checkout.showModal();
+          document.body.classList.add("checkout-open");
+          renderCheckout(index);
+        });
+      });
+      checkout.addEventListener("close", () => {
+        resetCheckout();
+        document.body.classList.remove("checkout-open");
+        plans[selected]?.button.focus({preventScroll: true});
+      });
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) renderPrices();
       });
